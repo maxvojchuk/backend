@@ -20,11 +20,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const slug = e.target.value;
         if (!slug) return;
 
-        fetch(http://localhost:8000/backend/1.1/getcountry/${slug})
+        fetch(`http://localhost:8000/backend/1.1/getcountry/${slug}`)
             .then(response => response.json())
             .then(data => {
                 // Выводим столицу и список городов на экран
-                let citiesHtml = data.cities.map(c => <li>${c.name}</li>).join('');
+                let citiesHtml = data.cities.map(c => `<li>${c.name}</li>`).join('');
                 infoContainer.innerHTML = `
                     <h3>Столиця: ${data.capital}</h3>
                     <h4>Міста:</h4>
